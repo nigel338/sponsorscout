@@ -1,0 +1,1575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SponsorScout — Find work that can take you further</title>
+<meta name="description" content="Discover overseas jobs with clear, vacancy-level sponsorship evidence.">
+<style>
+:root{--ink:#15231f;--muted:#65736d;--paper:#f6f8f5;--white:#fff;--green:#176b50;--green2:#e7f3ed;--line:#e3e9e4;--gold:#f2b84b;--shadow:0 14px 40px rgba(25,52,40,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.nav{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,22px);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;letter-spacing:-.6px}.mark{width:34px;height:34px;border-radius:11px;background:var(--green);display:grid;place-items:center;color:#fff;font-weight:900}
+.navlinks{display:flex;align-items:center;gap:28px;color:#53615b;font-weight:600}.navlinks a:hover{color:var(--green)}
+.btn{border:0;border-radius:11px;padding:12px 18px;background:var(--green);color:#fff;font-weight:700;box-shadow:0 5px 14px #176b5022}.btn:hover{background:#10563f}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}.btn.small{padding:9px 13px;font-size:13px}
+.hero{padding:72px max(5vw,22px) 52px;background:radial-gradient(ellipse at 80% 10%,#dcefe4 0,transparent 35%),linear-gradient(130deg,#f7faf6,#edf5ef)}
+.hero-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center}
+.eyebrow{color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:1.4px;font-size:11px}
+h1{font-size:clamp(42px,5.4vw,68px);line-height:1.03;letter-spacing:-2.8px;margin:15px 0 20px;max-width:720px}
+.hero p{font-size:18px;color:#5e6d65;max-width:590px;margin:0 0 28px}
+.searchbox{background:#fff;border:1px solid var(--line);padding:10px;border-radius:16px;box-shadow:var(--shadow);display:grid;grid-template-columns:1.3fr 1fr auto;gap:8px;max-width:730px}
+.searchbox input,.searchbox select{border:0;outline:0;padding:12px 10px;min-width:0;background:#fff;color:var(--ink)}
+.trustnote{font-size:12px;color:var(--muted);margin-top:13px}
+.hero-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow);transform:rotate(1deg)}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.pill{font-size:11px;font-weight:800;border-radius:30px;padding:6px 10px;background:var(--green2);color:var(--green)}
+.job-mini{border:1px solid var(--line);padding:16px;border-radius:14px;margin:12px 0}
+.job-mini strong{display:block;font-size:15px}.job-mini small{color:var(--muted)}
+.check{color:var(--green);font-weight:800;font-size:12px;margin-top:9px}
+main{max-width:1180px;margin:0 auto;padding:55px max(5vw,22px)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}
+h2{font-size:30px;letter-spacing:-1px;margin:5px 0}.muted{color:var(--muted)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 24px}
+.filters input,.filters select{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+.layout{display:grid;grid-template-columns:1fr 310px;gap:24px;align-items:start}
+.jobs{display:grid;gap:13px}
+.job{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;transition:.18s}
+.job:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
+.job-head{display:flex;justify-content:space-between;gap:12px}
+.job h3{margin:0 0 5px;font-size:18px;letter-spacing:-.3px}
+.company{color:var(--muted);font-size:13px}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}
+.tag{background:#f2f5f2;color:#56645c;border-radius:7px;padding:5px 8px;font-size:11px;font-weight:650}
+.evidence{display:flex;gap:8px;align-items:flex-start;background:#f0f7f2;border-radius:10px;padding:10px 12px;color:#285b42;font-size:12px;margin:12px 0}
+.evidence b{display:block}
+.job-foot{display:flex;align-items:center;justify-content:space-between;margin-top:15px}
+.textbtn{border:0;background:none;color:var(--green);font-weight:800;padding:8px}
+.sidebox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+.sidebox h3{margin:0 0 8px}.sidebox p{font-size:13px;color:var(--muted);margin:0 0 14px}
+.stat{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.stat:last-child{border:0}
+.how{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.step{padding:22px;border:1px solid var(--line);border-radius:15px;background:#fbfcfa}.num{width:32px;height:32px;background:var(--green2);color:var(--green);display:grid;place-items:center;border-radius:10px;font-weight:900}
+.step h3{margin:14px 0 6px}.step p{color:var(--muted);font-size:13px;margin:0}
+footer{padding:30px max(5vw,22px);background:#13251e;color:#d9e6de}.foot{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+.modal-back{display:none;position:fixed;inset:0;background:#10231dcc;z-index:10;padding:20px;overflow:auto}.modal{background:#fff;max-width:680px;margin:5vh auto;border-radius:20px;padding:28px;position:relative}.close{position:absolute;right:18px;top:15px;border:0;background:#f1f4f1;border-radius:50%;width:34px;height:34px;font-size:20px}
+.modal h2{font-size:27px;padding-right:35px}.modal p{color:var(--muted)}.modal-section{border-top:1px solid var(--line);padding-top:16px;margin-top:17px}.modal-section h4{margin:0 0 7px}.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.empty{padding:35px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:14px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#13251e;color:#fff;padding:12px 18px;border-radius:10px;display:none;z-index:20;box-shadow:var(--shadow)}
+@media(max-width:850px){.hero-inner{grid-template-columns:1fr;gap:28px}.hero-card{max-width:500px}.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:12px}.steps{grid-template-columns:1fr}}
+@media(max-width:600px){.nav{height:64px}.navlinks{gap:12px;font-size:12px}.navlinks a:nth-child(2){display:none}.navlinks .btn{padding:8px 10px}.hero{padding-top:48px}.searchbox{grid-template-columns:1fr}.searchbox input,.searchbox select{border-bottom:1px solid var(--line)}.section-head{align-items:start;flex-direction:column}.filters>*{width:100%}.side{grid-template-columns:1fr}.job-head{flex-direction:column}.job-foot{align-items:flex-start;gap:10px;flex-direction:column}h1{letter-spacing:-1.8px}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#"><span class="mark">S</span> SponsorScout</a>
+  <nav class="navlinks"><a href="#jobs">Find jobs</a><a href="#how">How it works</a><button class="btn small" onclick="document.getElementById('auth-section').scrollIntoView({behavior:'smooth'})">Create free profile</button></nav>
+</header>
+<section class="hero">
+ <div class="hero-inner">
+  <div>
+   <div class="eyebrow">A clearer path to working abroad</div>
+   <h1>Find work that can take you <span style="color:var(--green)">further.</span></h1>
+   <p>Explore overseas opportunities with clear, vacancy-level evidence about work sponsorship. Know what an employer actually says before you spend time applying.</p>
+   <form class="searchbox" onsubmit="event.preventDefault();document.getElementById('jobs').scrollIntoView({behavior:'smooth'});renderJobs();">
+    <input id="heroKeyword" placeholder="Job title, skill or employer" aria-label="Job title, skill or employer">
+    <select id="heroCountry" aria-label="Destination country"><option value="">Any destination</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>New Zealand</option></select>
+    <button class="btn">Search jobs</button>
+   </form>
+   <div class="trustnote">We distinguish explicit vacancy sponsorship evidence from an employer simply holding a sponsor licence.</div>
+  </div>
+  <div class="hero-card">
+   <div class="card-top"><b>What makes SponsorScout different?</b><span class="pill">Demo preview</span></div>
+   <div class="job-mini"><strong>Vacancy-level evidence</strong><small>See the exact statement and where it came from.</small><div class="check">✓ Source linked and date checked</div></div>
+   <div class="job-mini"><strong>Clear eligibility details</strong><small>Understand stated requirements and what is still unknown.</small><div class="check">✓ No misleading visa promises</div></div>
+   <div class="job-mini"><strong>Application support</strong><small>Prepare your CV, cover letter and next steps.</small><div class="check">✓ Built for every career stage</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- SPONSORSCOUT EMPLOYER REGISTRATION -->
+<section id="employer-registration" style="max-width:800px;margin:30px auto;padding:25px;background:#f0fdf4;border-radius:12px;">
+
+  <h2>Employer Registration</h2>
+  <p>Register your organisation with SponsorScout and connect with global talent.</p>
+
+  <form id="employer-form">
+
+    <label>Company name</label>
+    <input id="employer-company" type="text" required
+      placeholder="Your registered company name"
+      style="display:block;width:100%;padding:10px;margin:8px 0;">
+
+    <label>Company registration number</label>
+    <input id="employer-registration-number" type="text"
+      placeholder="Company registration number"
+      style="display:block;width:100%;padding:10px;margin:8px 0;">
+
+    <label>Company website</label>
+    <input id="employer-website" type="url"
+      placeholder="https://www.example.com"
+      style="display:block;width:100%;padding:10px;margin:8px 0;">
+
+    <label>Country of operation</label>
+    <input id="employer-country" type="text" required
+      placeholder="e.g. United Kingdom"
+      style="display:block;width:100%;padding:10px;margin:8px 0;">
+
+    <label>Contact person's name</label>
+    <input id="employer-contact" type="text" required
+      placeholder="Full name"
+      style="display:block;width:100%;padding:10px;margin:8px 0;">
+
+    <label>Business email address</label>
+    <input id="employer-email" type="email" required
+      placeholder="name@company.com"
+      style="display:block;width:100%;padding:10px;margin:8px 0;">
+
+    <button type="submit"
+      style="padding:12px 22px;background:#166534;color:white;border:none;border-radius:6px;cursor:pointer;margin-top:12px;">
+      Register Organisation
+    </button>
+
+  </form>
+
+  <p id="employer-message" role="status"></p>
+
+</section>
+<!-- SPONSORSCOUT EMPLOYER DASHBOARD -->
+<section id="employer-dashboard" style="display:none;max-width:800px;margin:30px auto;padding:25px;background:#f0fdf4;border-radius:12px;">
+  <h2>Employer Dashboard</h2>
+  <p>Welcome to your SponsorScout employer account.</p>
+  <h3>Organisation Profile</h3>
+  <div id="employer-profile-details"><p>Your organisation details will appear here.</p></div>
+  <h3>Verification Status</h3>
+  <p id="employer-verification-status">Checking your verification status...</p>
+  <div id="employer-progress-section" style="margin:20px 0;padding:18px;background:white;border-radius:10px;">
+    <h3>Registration Progress</h3>
+    <div style="background:#e5e7eb;height:12px;border-radius:20px;overflow:hidden;">
+      <div id="employer-progress-bar" style="width:50%;height:12px;background:#16a34a;border-radius:20px;transition:width 0.4s;"></div>
+    </div>
+    <p id="employer-progress-text" style="font-weight:bold;margin-top:10px;">50% Complete — Awaiting verification</p>
+    <div id="employer-progress-steps">
+      <p>✓ Organisation registration submitted</p>
+      <p>◷ Organisation verification pending</p>
+      <p>🔒 Vacancy publishing access locked</p>
+    </div>
+  </div>
+  <p>Your organisation must be verified before you can publish vacancies.</p>
+  <div id="vacancy-posting-section" style="display:none;margin-top:25px;padding:20px;background:white;border-radius:10px;">
+    <h3>Post a New Vacancy</h3>
+    <p>Create an opportunity for talented people around the world.</p>
+    <form id="vacancy-form">
+      <label>Job title</label>
+      <input id="vacancy-title" type="text" required maxlength="160" placeholder="e.g. Registered Nurse" style="display:block;width:100%;padding:10px;margin:8px 0;">
+      <label>Job description</label>
+      <textarea id="vacancy-description" required maxlength="12000" placeholder="Describe the role, responsibilities and requirements..." style="display:block;width:100%;padding:10px;margin:8px 0;min-height:120px;"></textarea>
+      <label>City or location</label>
+      <input id="vacancy-location" type="text" required maxlength="160" placeholder="e.g. London" style="display:block;width:100%;padding:10px;margin:8px 0;">
+      <label>Country</label>
+      <input id="vacancy-country" type="text" required maxlength="100" placeholder="e.g. United Kingdom" style="display:block;width:100%;padding:10px;margin:8px 0;">
+      <label>Salary</label>
+      <input id="vacancy-salary" type="text" maxlength="100" placeholder="e.g. £32,000–£38,000 per year" style="display:block;width:100%;padding:10px;margin:8px 0;">
+      <label>Visa sponsorship status</label>
+      <select id="vacancy-sponsorship" style="display:block;width:100%;padding:10px;margin:8px 0;">
+        <option value="to_be_confirmed">To be confirmed</option>
+        <option value="available">Sponsorship available</option>
+        <option value="not_available">Sponsorship not available</option>
+      </select>
+      <button type="submit">Submit Vacancy for Review</button>
+    </form>
+    <p id="vacancy-message" role="status"></p>
+  </div>
+</section>
+
+<!-- ADMIN DASHBOARD IS A SEPARATE, SERVER-PROTECTED VIEW -->
+<section id="admin-dashboard" style="display:none;max-width:900px;margin:30px auto;padding:25px;background:#eff6ff;border-radius:12px;">
+  <h2>SponsorScout Admin Dashboard</h2>
+  <p>Review employer registrations and verification requests.</p>
+  <h3>Pending Employer Registrations</h3>
+  <div id="pending-employers-list"><p>Pending employer registrations will appear here.</p></div>
+</section>
+
+<main id="jobs">
+ <div class="section-head"><div><div class="eyebrow">Explore opportunities</div><h2>Example opportunity cards</h2><div class="muted">These are demonstration records only, not live or verified vacancies.</div></div><span class="pill">Demo data only</span></div>
+ <div class="filters">
+  <input id="keyword" placeholder="Search role or employer" oninput="renderJobs()">
+  <select id="country" onchange="renderJobs()"><option value="">All countries</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>New Zealand</option></select>
+  <select id="category" onchange="renderJobs()"><option value="">All job categories</option><option>Healthcare</option><option>Engineering</option><option>Hospitality</option><option>Technology</option><option>Skilled trades</option></select>
+  <select id="level" onchange="renderJobs()"><option value="">All experience levels</option><option>Entry level</option><option>Experienced</option></select>
+ </div>
+ <div class="layout">
+  <div class="jobs" id="jobList"></div>
+  <aside class="side">
+   <div class="sidebox"><h3>Our evidence standard</h3><p>A sponsor licence alone is not enough. A listing needs evidence tied to the specific vacancy.</p><div class="stat"><span>Vacancy statement</span><b>Required</b></div><div class="stat"><span>Source and date</span><b>Recorded</b></div><div class="stat"><span>Expired vacancy</span><b>Removed</b></div></div>
+   <div class="sidebox"><h3>New to working abroad?</h3><p>Start with your skills and experience. A degree is not required for every role or route, but each country's visa rules differ.</p><button class="btn small" onclick="document.getElementById('auth-section').scrollIntoView({behavior:'smooth'})">Build my profile</button></div>
+  </aside>
+ </div>
+</main>
+<section class="how" id="how"><main>
+ <div class="eyebrow">Simple, transparent, practical</div><h2>From search to application</h2>
+ <div class="steps">
+  <div class="step"><div class="num">1</div><h3>Find a relevant role</h3><p>Filter by destination, profession and experience. Start with the vacancy, not just a sponsor list.</p></div>
+  <div class="step"><div class="num">2</div><h3>Check the evidence</h3><p>Review the employer's sponsorship statement, source, last-checked date and any known limitations.</p></div>
+  <div class="step"><div class="num">3</div><h3>Prepare your application</h3><p>Get organised with a tailored CV, cover letter and a clear checklist for each opportunity.</p></div>
+ </div>
+</main></section>
+<footer><div class="foot"><div><b>© 2026 SponsorScout</b><div style="color:#aabbb1;margin-top:5px">Find opportunity. Understand the evidence.</div></div><div>Development prototype · Demo listings are not live vacancies. Do not rely on them for job or visa decisions.</div></div></footer>
+<div class="modal-back" id="modalBack" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()">×</button><div id="modalContent"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<section id="auth-section" style="max-width:500px;margin:30px auto;padding:24px;border:1px solid #ddd;border-radius:12px;background:white;">
+  <h2>Join SponsorScout</h2>
+  <p>Create an account or sign in to continue.</p>
+
+  <form id="signup-form">
+    <h3>Create your account</h3>
+    <input id="signup-email" type="email" placeholder="Your email address" required style="display:block;width:100%;padding:12px;margin:10px 0;">
+    <input id="signup-password" type="password" placeholder="Create a password (minimum 6 characters)" minlength="6" required style="display:block;width:100%;padding:12px;margin:10px 0;">
+    <button type="submit">Create account</button>
+  </form>
+
+  <hr style="margin:24px 0;">
+
+  <form id="login-form">
+    <h3>Already have an account?</h3>
+    <input id="login-email" type="email" placeholder="Your email address" required style="display:block;width:100%;padding:12px;margin:10px 0;">
+    <input id="login-password" type="password" placeholder="Your password" required style="display:block;width:100%;padding:12px;margin:10px 0;">
+    <button type="submit">Sign in</button>
+  </form>
+
+  <p id="auth-message" role="status"></p>
+  <button id="logout-button" type="button" style="display:none;">Sign out</button>
+</section>
+<div id="candidate-dashboard" style="display:none;margin-top:25px;padding-top:20px;border-top:1px solid #ddd;">
+
+  <h2>Welcome to your Candidate Dashboard!</h2>
+  <p>Manage your SponsorScout journey from one place.</p>
+
+  <div style="padding:15px;margin:15px 0;background:#f1f7f2;border-radius:10px;">
+    <h3>Your Candidate Profile</h3>
+   
+<p>Complete your profile to help us understand your career and sponsorship goals.</p>
+
+<form id="candidate-profile-form">
+
+  <label>Full name</label>
+  <input id="profile-name" type="text" placeholder="Your full name" required style="display:block;width:100%;padding:10px;margin:8px 0;">
+
+  <label>Country of residence</label>
+  <input id="profile-country" type="text" placeholder="Where do you currently live?" required style="display:block;width:100%;padding:10px;margin:8px 0;">
+
+  <label>Profession</label>
+  <input id="profile-profession" type="text" placeholder="e.g. Registered Nurse" required style="display:block;width:100%;padding:10px;margin:8px 0;">
+
+  <label>Years of experience</label>
+  <input id="profile-experience" type="number" min="0" placeholder="e.g. 5" required style="display:block;width:100%;padding:10px;margin:8px 0;">
+
+  <label>Preferred destination country</label>
+  <input id="profile-destination" type="text" placeholder="e.g. United Kingdom" required style="display:block;width:100%;padding:10px;margin:8px 0;">
+
+  <button type="submit">Save my profile</button>
+
+</form>
+
+<p id="profile-message" role="status"></p>
+<p id="candidate-email"></p>
+
+  </div>
+
+  <div style="padding:15px;margin:15px 0;background:#f8f8f8;border-radius:10px;">
+    <h3>Saved Opportunities</h3>
+<p>Here are the sponsorship opportunities you have saved.</p>
+
+<div id="saved-jobs-list">
+  <p>Loading your saved opportunities...</p>
+</div>
+  </div>
+
+  <div style="padding:15px;margin:15px 0;background:#f8f8f8;border-radius:10px;">
+   
+<h3>Application Tracker</h3>
+<p>Record and monitor your sponsorship applications.</p>
+
+<form id="application-form">
+
+  <label>Job title</label>
+  <input id="application-job-title" type="text"
+    placeholder="e.g. Registered Nurse" required
+    style="display:block;width:100%;padding:10px;margin:8px 0;">
+
+  <label>Employer name</label>
+  <input id="application-employer" type="text"
+    placeholder="e.g. Northshore Care Group" required
+    style="display:block;width:100%;padding:10px;margin:8px 0;">
+
+  <label>Application date</label>
+  <input id="application-date" type="date" required
+    style="display:block;width:100%;padding:10px;margin:8px 0;">
+
+  <label>Application status</label>
+  <select id="application-status"
+    style="display:block;width:100%;padding:10px;margin:8px 0;">
+    <option value="Applied">Applied</option>
+    <option value="Interview">Interview</option>
+    <option value="Offer">Offer</option>
+    <option value="Rejected">Rejected</option>
+  </select>
+
+  <label>Notes</label>
+  <textarea id="application-notes"
+    placeholder="Add interview dates, reminders or other notes..."
+    style="display:block;width:100%;padding:10px;margin:8px 0;"></textarea>
+
+  <button type="submit">Save application</button>
+
+</form>
+
+<p id="application-message" role="status"></p>
+
+<div id="applications-list">
+
+
+  <p>Your applications will appear here.</p>
+</div>
+
+<!-- SPONSORSCOUT CV BUILDER -->
+
+<div id="cv-builder" style="margin-top:30px;">
+
+  <h3>CV Builder</h3>
+  <p>Create a professional CV to showcase your experience, skills and qualifications.</p>
+  <form id="cv-form">
+
+  <label>Full name</label>
+  <input id="cv-full-name" type="text"
+    placeholder="Your full name" required
+    style="display:block;width:100%;padding:10px;margin:8px 0;">
+
+  <label>Email address</label>
+  <input id="cv-email" type="email"
+    placeholder="Your email address" required
+    style="display:block;width:100%;padding:10px;margin:8px 0;">
+
+  <label>Phone number</label>
+  <input id="cv-phone" type="tel"
+    placeholder="Your phone number"
+    style="display:block;width:100%;padding:10px;margin:8px 0;">
+
+  <label>Country of residence</label>
+  <input id="cv-country" type="text"
+    placeholder="Your country"
+    style="display:block;width:100%;padding:10px;margin:8px 0;">
+
+      <label>Professional summary</label>
+  <textarea id="cv-summary"
+    placeholder="Write a short introduction about your experience, strengths and career goals..."
+    rows="5"
+    style="display:block;width:100%;padding:10px;margin:8px 0;"></textarea>
+      <label>Employment history</label>
+  <textarea id="cv-employment"
+    placeholder="Job title, employer, dates worked and key responsibilities..."
+    rows="6"
+    style="display:block;width:100%;padding:10px;margin:8px 0;"></textarea>
+      <label>Education and qualifications</label>
+  <textarea id="cv-education"
+    placeholder="Schools, colleges, universities, degrees and professional qualifications..."
+    rows="5"
+    style="display:block;width:100%;padding:10px;margin:8px 0;"></textarea>
+      <label>Skills</label>
+  <textarea id="cv-skills"
+    placeholder="e.g. Leadership, teamwork, communication, programming..."
+    rows="4"
+    style="display:block;width:100%;padding:10px;margin:8px 0;"></textarea>
+
+  <label>Languages</label>
+  <textarea id="cv-languages"
+    placeholder="e.g. English (Fluent), French (Intermediate)..."
+    rows="3"
+    style="display:block;width:100%;padding:10px;margin:8px 0;"></textarea>
+      <label>References</label>
+  <textarea id="cv-references"
+    placeholder="Reference name, job title, organisation and contact details (with their permission)..."
+    rows="4"
+    style="display:block;width:100%;padding:10px;margin:8px 0;"></textarea>
+      <button type="button" id="cv-preview-button"
+    style="padding:12px 22px;background:#16a34a;color:white;border:none;border-radius:6px;cursor:pointer;margin-top:15px;">
+    Preview My CV
+  </button>
+  <button type="button" id="save-cv-button"
+  style="padding:12px 22px;background:#166534;color:white;border:none;border-radius:6px;cursor:pointer;margin:10px 5px;">
+  Save My CV
+</button>
+
+</form>
+
+<div style="margin-top:20px;">
+
+  <label for="cv-template"><strong>Choose your CV design</strong></label>
+
+  <select id="cv-template"
+    style="display:block;width:100%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:6px;">
+
+    <option value="modern">Modern Professional</option>
+    <option value="corporate">Corporate Professional</option>
+
+  </select>
+
+</div><div id="cv-preview" style="display:none;margin-top:25px;padding:25px;border:1px solid #ddd;border-radius:10px;background:white;color:#222;">
+
+  <h2 id="preview-name">Your Name</h2>
+  <p id="preview-contact"></p>
+
+  <hr>
+
+  <h3>Professional Summary</h3>
+  <p id="preview-summary"></p>
+
+  <h3>Employment History</h3>
+  <p id="preview-employment"></p>
+
+  <h3>Education and Qualifications</h3>
+  <p id="preview-education"></p>
+
+  <h3>Skills</h3>
+  <p id="preview-skills"></p>
+
+  <h3>Languages</h3>
+  <p id="preview-languages"></p>
+
+  <h3>References</h3>
+  <p id="preview-references"></p>
+  <button type="button" id="download-cv-button"
+  style="padding:12px 22px;background:#166534;color:white;border:none;border-radius:6px;cursor:pointer;margin-top:20px;">
+  Download CV as PDF
+</button>
+
+</div>
+
+</div>
+
+  </div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+<script>
+const jobs=[
+ {id:1,title:"Registered Nurse",company:"Northshore Care Group",country:"United Kingdom",city:"Leeds, England",category:"Healthcare",level:"Experienced",salary:"£28,000–£34,000",type:"Full-time",evidence:"Example only: this sentence demonstrates how a vacancy statement might be displayed.",source:"Employer careers page (illustrative)",checked:"Illustrative check: 8 Dec 2026",requirements:["Relevant nursing qualification and registration","English language requirements may apply","Employer and role must meet the applicable visa route"],note:"This sample demonstrates how a direct vacancy statement would be shown. It is not a real vacancy."},
+ {id:2,title:"Mechanical Engineering Technician",company:"Maple Industrial Systems",country:"Canada",city:"Calgary, Alberta",category:"Engineering",level:"Experienced",salary:"CAD $62,000–$78,000",type:"Full-time",evidence:"Example only: this sentence demonstrates how an employer confirmation might be displayed.",source:"Direct employer confirmation (illustrative)",checked:"Illustrative check: 7 Dec 2026",requirements:["Technical diploma or equivalent experience","Relevant maintenance experience","Work permit route and any LMIA/exemption must be assessed"],note:"Employer confirmation is not a guarantee of a work permit or job offer."},
+ {id:3,title:"Hotel Housekeeping Associate",company:"Coastal Stay Hotels",country:"Australia",city:"Hobart, Tasmania",category:"Hospitality",level:"Entry level",salary:"AUD $26–$30/hour",type:"Full-time",evidence:"Example only: this sentence demonstrates how an employer statement might be displayed.",source:"Employer vacancy page (illustrative)",checked:"Illustrative check: 6 Dec 2026",requirements:["Previous hospitality experience preferred","Availability for shift work","The occupation and applicant must meet an eligible migration pathway"],note:"Entry-level roles do not automatically qualify for employer-sponsored visas. Check the specific route."},
+ {id:4,title:"Software QA Analyst",company:"Southern Cross Digital",country:"New Zealand",city:"Auckland",category:"Technology",level:"Experienced",salary:"NZD $75,000–$92,000",type:"Full-time",evidence:"Example only: this sentence demonstrates how an employer statement might be displayed.",source:"Employer careers page (illustrative)",checked:"Illustrative check: 5 Dec 2026",requirements:["Software testing experience","Experience with test automation preferred","Employer accreditation and role requirements must be confirmed"],note:"Accreditation and vacancy-level support are separate checks."}
+];
+function renderJobs(){
+ const kw=(document.getElementById('keyword').value||document.getElementById('heroKeyword').value).toLowerCase();
+ const country=document.getElementById('country').value||document.getElementById('heroCountry').value;
+ const cat=document.getElementById('category').value,level=document.getElementById('level').value;
+ const filtered=jobs.filter(j=>(!kw||(j.title+' '+j.company+' '+j.category).toLowerCase().includes(kw))&&(!country||j.country===country)&&(!cat||j.category===cat)&&(!level||j.level===level));
+ document.getElementById('jobList').innerHTML=filtered.length?filtered.map(j=>`<article class="job"><div class="job-head"><div><h3>${j.title}</h3><div class="company">${j.company} · ${j.city}</div></div><span class="pill">Illustrative demo only</span></div><div class="tags"><span class="tag">${j.country}</span><span class="tag">${j.category}</span><span class="tag">${j.level}</span><span class="tag">${j.type}</span></div><b>${j.salary}</b><div class="evidence"><span>✓</span><div><b>Example wording — not a real vacancy</b>${j.evidence}</div></div><div class="job-foot"><small class="muted">${j.checked}</small><button class="textbtn" onclick="openJob(${j.id})">View evidence & details →</button><button class="textbtn" onclick="saveJob(${j.id})">☆ Save Opportunity</button></div></article>`).join(''):'<div class="empty">No sample jobs match those filters. Try a broader search.</div>';
+}
+
+
+// SAVE AN OPPORTUNITY TO THE CANDIDATE'S ACCOUNT
+
+async function saveJob(jobId) {
+  const { data: userData, error: userError } =
+    await window.supabaseClient.auth.getUser();
+
+  if (userError || !userData.user) {
+    showToast('Please sign in to save opportunities.');
+    return;
+  }
+
+  const { error } = await window.supabaseClient
+    .from('candidate_saved_jobs')
+    .insert({
+      user_id: userData.user.id,
+      job_id: jobId
+    });
+
+  if (error) {
+    if (error.code === '23505') {
+      showToast('You have already saved this opportunity.');
+    } else {
+      showToast('Could not save opportunity: ' + error.message);
+    }
+    return;
+  }
+
+  showToast('Opportunity saved successfully!');
+}function openJob(id){const j=jobs.find(x=>x.id===id);document.getElementById('modalContent').innerHTML=`<div class="eyebrow">${j.country} · ${j.category}</div><h2>${j.title}</h2><div class="muted">${j.company} · ${j.city}</div><div class="tags"><span class="tag">${j.level}</span><span class="tag">${j.type}</span><span class="tag">${j.salary}</span></div><div class="evidence"><span>✓</span><div><b>What the employer says</b>${j.evidence}</div></div><div class="modal-section"><h4>Evidence record</h4><p><b>Source:</b> ${j.source}<br><b>Last checked:</b> ${j.checked}<br><b>Verification status:</b> Demo record — not a real vacancy and not independently verified.</p></div><div class="modal-section"><h4>Requirements to review</h4><ul>${j.requirements.map(r=>`<li>${r}</li>`).join('')}</ul></div><div class="modal-section"><h4>Important</h4><p>${j.note} Sponsorship evidence does not guarantee eligibility, a visa, an interview or employment. Always confirm details with the employer and official immigration authority.</p></div><div class="modal-actions"><button class="btn" onclick="saveJob(${j.id});closeModal()">Save this demo opportunity</button><button class="btn secondary" onclick="showToast('Application preparation tools are coming next.');closeModal()">Prepare application</button></div>`;document.getElementById('modalBack').style.display='block'}
+function closeModal(){document.getElementById('modalBack').style.display='none'}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2800)}
+renderJobs();
+
+// SPONSORSCOUT USER ACCOUNTS
+
+const signupForm = document.getElementById('signup-form');
+const loginForm = document.getElementById('login-form');
+const authMessage = document.getElementById('auth-message');
+const logoutButton = document.getElementById('logout-button');
+
+function updateAuthDisplay(session) {
+  signupForm.style.display = session ? 'none' : 'block';
+  loginForm.style.display = session ? 'none' : 'block';
+  logoutButton.style.display = session ? 'block' : 'none';
+
+  const dashboard = document.getElementById('candidate-dashboard');
+  const candidateEmail = document.getElementById('candidate-email');
+
+  dashboard.style.display = session ? 'block' : 'none';
+  if (!session) {
+    document.getElementById('employer-dashboard').style.display = 'none';
+    document.getElementById('admin-dashboard').style.display = 'none';
+    document.getElementById('employer-registration').style.display = 'block';
+    document.getElementById('vacancy-posting-section').style.display = 'none';
+  }
+
+  if (session) {
+    authMessage.textContent = 'Signed in as ' + session.user.email;
+    candidateEmail.textContent = 'Email: ' + session.user.email;
+  } else {
+    candidateEmail.textContent = '';
+  }
+}
+
+// Register a new candidate
+signupForm.addEventListener('submit', async function(event) {
+  event.preventDefault();
+
+  const email = document.getElementById('signup-email').value;
+  const password = document.getElementById('signup-password').value;
+
+  authMessage.textContent = 'Creating your account...';
+
+  const { data, error } = await window.supabaseClient.auth.signUp({
+    email: email,
+    password: password,
+    options: {
+      emailRedirectTo: window.location.href
+    }
+  });
+
+  if (error) {
+    authMessage.textContent = error.message;
+    return;
+  }
+
+  if (data.session) {
+    authMessage.textContent = 'Your account has been created!';
+    updateAuthDisplay(data.session);
+    loadCandidateProfile();
+    loadSavedJobs();
+    loadApplications();
+    loadCandidateCV();
+    loadEmployerDashboard();
+    loadAdminDashboard();
+  } else {
+    authMessage.textContent =
+      'Registration received! Please check your email to confirm your account.';
+  }
+
+  signupForm.reset();
+});
+
+// Sign in an existing candidate
+loginForm.addEventListener('submit', async function(event) {
+  event.preventDefault();
+
+  const email = document.getElementById('login-email').value;
+  const password = document.getElementById('login-password').value;
+
+  authMessage.textContent = 'Signing in...';
+
+  const { data, error } =
+    await window.supabaseClient.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+  if (error) {
+    authMessage.textContent = error.message;
+    return;
+  }
+
+  updateAuthDisplay(data.session);
+  loadCandidateProfile();
+  loadSavedJobs();
+  loadApplications();
+  loadCandidateCV();
+  loadEmployerDashboard();
+  loadAdminDashboard();
+  loginForm.reset();
+});
+
+// Sign out
+logoutButton.addEventListener('click', async function() {
+  const { error } = await window.supabaseClient.auth.signOut();
+
+  if (error) {
+    authMessage.textContent = error.message;
+    return;
+  }
+
+  updateAuthDisplay(null);
+  authMessage.textContent = 'You have signed out successfully.';
+});
+
+// Check whether a candidate is already signed in
+window.supabaseClient.auth.getSession().then(({ data, error }) => {
+  if (error) {
+    authMessage.textContent = error.message;
+    return;
+  }
+
+  updateAuthDisplay(data.session);
+  if (data.session) loadCandidateProfile();
+  if (data.session) loadSavedJobs();
+  if (data.session) loadApplications();
+  if (data.session) loadCandidateCV();
+  if (data.session) loadEmployerDashboard();
+  if (data.session) loadAdminDashboard();
+});
+
+
+
+// SPONSORSCOUT CANDIDATE PROFILE SAVING
+
+const profileForm = document.getElementById('candidate-profile-form');
+const profileMessage = document.getElementById('profile-message');
+
+profileForm.addEventListener('submit', async function(event) {
+  event.preventDefault();
+
+  profileMessage.textContent = 'Saving your profile...';
+
+  const { data: userData, error: userError } =
+    await window.supabaseClient.auth.getUser();
+
+  if (userError || !userData.user) {
+    profileMessage.textContent = 'Please sign in before saving your profile.';
+    return;
+  }
+
+  const profile = {
+    id: userData.user.id,
+    full_name: document.getElementById('profile-name').value.trim(),
+    country_of_residence: document.getElementById('profile-country').value.trim(),
+    profession: document.getElementById('profile-profession').value.trim(),
+    years_of_experience: Number(document.getElementById('profile-experience').value),
+    preferred_destination: document.getElementById('profile-destination').value.trim(),
+    updated_at: new Date().toISOString()
+  };
+
+  const { error } = await window.supabaseClient
+    .from('candidate_profiles')
+    .upsert(profile, { onConflict: 'id' });
+
+  if (error) {
+    profileMessage.textContent = 'Could not save profile: ' + error.message;
+    return;
+  }
+
+  profileMessage.textContent = 'Success! Your candidate profile has been saved.';
+});
+
+
+// LOAD THE CANDIDATE'S SAVED PROFILE
+
+async function loadCandidateProfile() {
+  const { data: userData, error: userError } =
+    await window.supabaseClient.auth.getUser();
+
+  if (userError || !userData.user) return;
+
+  const { data, error } = await window.supabaseClient
+    .from('candidate_profiles')
+    .select('*')
+    .eq('id', userData.user.id)
+    .maybeSingle();
+
+  if (error) {
+    profileMessage.textContent = 'Could not load profile: ' + error.message;
+    return;
+  }
+
+  if (!data) return;
+
+  document.getElementById('profile-name').value = data.full_name || '';
+  document.getElementById('profile-country').value = data.country_of_residence || '';
+  document.getElementById('profile-profession').value = data.profession || '';
+  document.getElementById('profile-experience').value = data.years_of_experience ?? '';
+  document.getElementById('profile-destination').value = data.preferred_destination || '';
+}
+
+
+// LOAD THE CANDIDATE'S SAVED OPPORTUNITIES
+
+async function loadSavedJobs() {
+  const savedJobsList = document.getElementById('saved-jobs-list');
+
+  savedJobsList.innerHTML = '<p>Loading your saved opportunities...</p>';
+
+  const { data: userData, error: userError } =
+    await window.supabaseClient.auth.getUser();
+
+  if (userError || !userData.user) {
+    savedJobsList.innerHTML = '<p>Please sign in to view saved opportunities.</p>';
+    return;
+  }
+
+  const { data, error } = await window.supabaseClient
+    .from('candidate_saved_jobs')
+    .select('job_id, created_at')
+    .eq('user_id', userData.user.id)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    savedJobsList.textContent = 'Could not load saved opportunities: ' + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    savedJobsList.innerHTML = '<p>You have not saved any opportunities yet.</p>';
+    return;
+  }
+
+  const savedJobs = data
+    .map(item => jobs.find(job => job.id === item.job_id))
+    .filter(job => job);
+
+  savedJobsList.innerHTML = savedJobs.map(job => `
+    <div style="padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:8px;">
+      <h4>${job.title}</h4>
+      <p>${job.company} · ${job.city} · ${job.country}</p>
+      <button class="textbtn" onclick="openJob(${job.id})">View opportunity</button>
+      <button class="textbtn" onclick="removeSavedJob(${job.id})">Remove</button>
+    </div>
+  `).join('');
+}
+
+
+// REMOVE A SAVED OPPORTUNITY
+
+async function removeSavedJob(jobId) {
+  const { data: userData, error: userError } =
+    await window.supabaseClient.auth.getUser();
+
+  if (userError || !userData.user) {
+    showToast('Please sign in first.');
+    return;
+  }
+
+  const { error } = await window.supabaseClient
+    .from('candidate_saved_jobs')
+    .delete()
+    .eq('user_id', userData.user.id)
+    .eq('job_id', jobId);
+
+  if (error) {
+    showToast('Could not remove opportunity: ' + error.message);
+    return;
+  }
+
+  showToast('Saved opportunity removed.');
+  await loadSavedJobs();
+}
+
+// SPONSORSCOUT APPLICATION TRACKER
+
+const applicationForm = document.getElementById('application-form');
+const applicationMessage = document.getElementById('application-message');
+
+applicationForm.addEventListener('submit', async function(event) {
+  event.preventDefault();
+
+  applicationMessage.textContent = 'Saving your application...';
+
+  const { data: userData, error: userError } =
+    await window.supabaseClient.auth.getUser();
+
+  if (userError || !userData.user) {
+    applicationMessage.textContent = 'Please sign in first.';
+    return;
+  }
+
+  const application = {
+    user_id: userData.user.id,
+    job_title: document.getElementById('application-job-title').value.trim(),
+    employer_name: document.getElementById('application-employer').value.trim(),
+    application_date: document.getElementById('application-date').value,
+    status: document.getElementById('application-status').value,
+    notes: document.getElementById('application-notes').value.trim()
+  };
+
+  const { error } = await window.supabaseClient
+    .from('candidate_applications')
+    .insert(application);
+
+  if (error) {
+    applicationMessage.textContent =
+      'Could not save application: ' + error.message;
+    return;
+  }
+
+  applicationMessage.textContent = 'Success! Your application has been saved.';
+  applicationForm.reset();
+
+  await loadApplications();
+});
+
+
+// LOAD THE CANDIDATE'S APPLICATIONS
+
+async function loadApplications() {
+  const applicationsList = document.getElementById('applications-list');
+
+  const { data: userData, error: userError } =
+    await window.supabaseClient.auth.getUser();
+
+  if (userError || !userData.user) {
+    applicationsList.textContent = 'Please sign in to view applications.';
+    return;
+  }
+
+  const { data, error } = await window.supabaseClient
+    .from('candidate_applications')
+    .select('*')
+    .eq('user_id', userData.user.id)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    applicationsList.textContent =
+      'Could not load applications: ' + error.message;
+    return;
+  }
+
+  applicationsList.innerHTML = '';
+
+  if (!data || data.length === 0) {
+    applicationsList.textContent = 'You have not recorded any applications yet.';
+    return;
+  }
+
+  data.forEach(application => {
+    const card = document.createElement('div');
+    card.style.cssText =
+      'padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:8px;';
+
+    const title = document.createElement('h4');
+    title.textContent = application.job_title;
+
+    const employer = document.createElement('p');
+    employer.textContent = 'Employer: ' + application.employer_name;
+
+    const date = document.createElement('p');
+    date.textContent = 'Application date: ' + application.application_date;
+
+   
+const status = document.createElement('div');
+status.style.margin = '12px 0';
+
+const statusTitle = document.createElement('p');
+statusTitle.textContent = 'Application progress: ' + application.status;
+statusTitle.style.fontWeight = 'bold';
+
+status.appendChild(statusTitle);
+
+if (application.status === 'Rejected') {
+  const rejectedLabel = document.createElement('span');
+  rejectedLabel.textContent = 'Application rejected';
+  rejectedLabel.style.cssText =
+    'display:inline-block;padding:8px 14px;background:#fee2e2;color:#991b1b;border-radius:20px;font-weight:bold;';
+  status.appendChild(rejectedLabel);
+} else {
+  const stages = ['Applied', 'Interview', 'Offer'];
+
+  const progressBar = document.createElement('div');
+  progressBar.style.cssText =
+    'display:flex;gap:6px;margin:10px 0;';
+
+  stages.forEach(stage => {
+    const segment = document.createElement('div');
+
+    segment.style.cssText =
+      'flex:1;height:9px;border-radius:10px;background:' +
+      (stages.indexOf(stage) <= stages.indexOf(application.status)
+        ? '#16a34a'
+        : '#e5e7eb') +
+      ';';
+
+    progressBar.appendChild(segment);
+  });
+
+  status.appendChild(progressBar);
+
+const stageLabels = document.createElement('div');
+
+stageLabels.style.cssText =
+  'display:flex;justify-content:space-between;gap:6px;font-size:12px;color:#555;';
+
+stages.forEach(stage => {
+  const label = document.createElement('span');
+  label.textContent = stage;
+  label.style.flex = '1';
+  label.style.textAlign = 'center';
+  label.style.fontWeight =
+    stages.indexOf(stage) <= stages.indexOf(application.status)
+      ? 'bold'
+      : 'normal';
+
+  stageLabels.appendChild(label);
+});
+
+status.appendChild(stageLabels);
+
+}
+
+
+    const notes = document.createElement('p');
+    notes.textContent = 'Notes: ' + (application.notes || 'None');
+
+    const editButton = document.createElement('button');
+editButton.textContent = 'Edit application';
+editButton.onclick = () => editApplication(application);
+
+const deleteButton = document.createElement('button');
+deleteButton.textContent = 'Delete application';
+deleteButton.style.marginLeft = '10px';
+deleteButton.onclick = () => deleteApplication(application);
+
+card.append(title, employer, date, status, notes, editButton, deleteButton);
+    applicationsList.appendChild(card);
+  });
+}
+
+// EDIT AN EXISTING APPLICATION
+
+async function editApplication(application) {
+  const newTitle = prompt('Job title:', application.job_title);
+  if (newTitle === null) return;
+
+  const newEmployer = prompt('Employer name:', application.employer_name);
+  if (newEmployer === null) return;
+
+  const newDate = prompt(
+    'Application date (YYYY-MM-DD):',
+    application.application_date
+  );
+  if (newDate === null) return;
+
+  const newStatus = prompt(
+    'Status (Applied, Interview, Offer, Rejected):',
+    application.status
+  );
+  if (newStatus === null) return;
+
+  const newNotes = prompt('Notes:', application.notes || '');
+  if (newNotes === null) return;
+
+  const allowedStatuses = ['Applied', 'Interview', 'Offer', 'Rejected'];
+
+  if (!allowedStatuses.includes(newStatus)) {
+    alert('Please enter Applied, Interview, Offer or Rejected.');
+    return;
+  }
+
+  const { error } = await window.supabaseClient
+    .from('candidate_applications')
+    .update({
+      job_title: newTitle.trim(),
+      employer_name: newEmployer.trim(),
+      application_date: newDate,
+      status: newStatus,
+      notes: newNotes.trim(),
+      updated_at: new Date().toISOString()
+    })
+    .eq('id', application.id);
+
+  if (error) {
+    alert('Could not update application: ' + error.message);
+    return;
+  }
+
+  alert('Application updated successfully!');
+  await loadApplications();
+}
+
+// DELETE AN APPLICATION
+
+async function deleteApplication(application) {
+  const confirmed = confirm(
+    'Are you sure you want to delete this application?'
+  );
+
+  if (!confirmed) return;
+
+  const { data: userData, error: userError } =
+    await window.supabaseClient.auth.getUser();
+
+  if (userError || !userData.user) {
+    alert('Please sign in first.');
+    return;
+  }
+
+  const { error } = await window.supabaseClient
+    .from('candidate_applications')
+    .delete()
+    .eq('id', application.id)
+    .eq('user_id', userData.user.id);
+
+  if (error) {
+    alert('Could not delete application: ' + error.message);
+    return;
+  }
+
+  alert('Application deleted successfully!');
+  await loadApplications();
+}
+
+// SPONSORSCOUT CV PREVIEW
+
+document.getElementById('cv-preview-button').addEventListener('click', function() {
+
+  const getValue = id =>
+    document.getElementById(id).value.trim();
+
+  document.getElementById('preview-name').textContent =
+    getValue('cv-full-name') || 'Your Name';
+
+  document.getElementById('preview-contact').textContent =
+    [
+      getValue('cv-email'),
+      getValue('cv-phone'),
+      getValue('cv-country')
+    ].filter(Boolean).join(' | ');
+
+  document.getElementById('preview-summary').textContent =
+    getValue('cv-summary') || 'No professional summary added yet.';
+
+  document.getElementById('preview-employment').textContent =
+    getValue('cv-employment') || 'No employment history added yet.';
+
+  document.getElementById('preview-education').textContent =
+    getValue('cv-education') || 'No education details added yet.';
+
+  document.getElementById('preview-skills').textContent =
+    getValue('cv-skills') || 'No skills added yet.';
+
+  document.getElementById('preview-languages').textContent =
+    getValue('cv-languages') || 'No languages added yet.';
+
+  document.getElementById('preview-references').textContent =
+    getValue('cv-references') || 'No references added yet.';
+
+  document.getElementById('cv-preview').style.display = 'block';
+
+});
+// SPONSORSCOUT PDF DOWNLOAD
+
+document.getElementById('download-cv-button').addEventListener('click', function() {
+
+  if (!window.jspdf || !window.jspdf.jsPDF) {
+    alert('PDF library could not load. Please refresh the page.');
+    return;
+  }
+
+  const { jsPDF } = window.jspdf;
+  const selectedTemplate = document.getElementById('cv-template').value;
+  const doc = new jsPDF();
+
+  const getValue = id =>
+    document.getElementById(id).value.trim();
+
+  let y = 20;
+  // APPLY THE SELECTED CV DESIGN
+
+if (selectedTemplate === 'modern') {
+  doc.setFillColor(22, 163, 74);
+  doc.rect(0, 0, 210, 5, 'F');
+  doc.setTextColor(22, 101, 52);
+} else {
+  doc.setFillColor(30, 58, 95);
+  doc.rect(0, 0, 210, 12, 'F');
+  doc.setTextColor(30, 58, 95);
+}
+
+  function addSection(title, content) {
+    if (!content) return;
+
+    if (y > 260) {
+      doc.addPage();
+      y = 20;
+    }
+
+    doc.setFont('helvetica', 'bold');
+doc.setFontSize(13);
+
+if (selectedTemplate === 'modern') {
+  doc.setTextColor(22, 101, 52);
+} else {
+  doc.setTextColor(30, 58, 95);
+}
+
+doc.text(title, 20, y);
+    y += 8;
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10);
+    doc.setTextColor(45, 45, 45);
+
+    const lines = doc.splitTextToSize(content, 170);
+    lines.forEach(line => {
+      if (y > 280) {
+        doc.addPage();
+        y = 20;
+      }
+      doc.text(line, 20, y);
+      y += 6;
+    });
+
+    y += 7;
+  }
+
+  doc.setFont('helvetica', 'bold');
+doc.setFontSize(22);
+
+if (selectedTemplate === 'modern') {
+  doc.setTextColor(22, 101, 52);
+} else {
+  doc.setTextColor(30, 58, 95);
+}
+
+doc.text(getValue('cv-full-name') || 'Professional CV', 20, y);
+  y += 12;
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(10);
+
+  const contact = [
+    getValue('cv-email'),
+    getValue('cv-phone'),
+    getValue('cv-country')
+  ].filter(Boolean).join(' | ');
+
+  if (contact) {
+    doc.text(doc.splitTextToSize(contact, 170), 20, y);
+    y += 12;
+  }
+
+  addSection('Professional Summary', getValue('cv-summary'));
+  addSection('Employment History', getValue('cv-employment'));
+  addSection('Education and Qualifications', getValue('cv-education'));
+  addSection('Skills', getValue('cv-skills'));
+  addSection('Languages', getValue('cv-languages'));
+  addSection('References', getValue('cv-references'));
+
+  const fileName = (getValue('cv-full-name') || 'SponsorScout_CV')
+    .replace(/[^a-z0-9_-]/gi, '_');
+
+  doc.save(fileName + '_CV.pdf');
+
+});
+
+// SPONSORSCOUT SAVE CV TO SUPABASE
+
+document.getElementById('save-cv-button').addEventListener('click', async function() {
+  console.log('CV SAVE FUNCTION STARTED');
+
+  const { data: userData, error: userError } =
+    await window.supabaseClient.auth.getUser();
+
+  if (userError || !userData.user) {
+    alert('Please sign in before saving your CV.');
+    return;
+  }
+
+  const cvData = {
+    user_id: userData.user.id,
+    full_name: document.getElementById('cv-full-name').value.trim(),
+    email: document.getElementById('cv-email').value.trim(),
+    phone: document.getElementById('cv-phone').value.trim(),
+    country: document.getElementById('cv-country').value.trim(),
+    professional_summary: document.getElementById('cv-summary').value.trim(),
+    employment_history: document.getElementById('cv-employment').value.trim(),
+    education: document.getElementById('cv-education').value.trim(),
+    skills: document.getElementById('cv-skills').value.trim(),
+    languages: document.getElementById('cv-languages').value.trim(),
+    references_text: document.getElementById('cv-references').value.trim(),
+    template: document.getElementById('cv-template').value,
+    updated_at: new Date().toISOString()
+  };
+
+  const { error } = await window.supabaseClient
+    .from('candidate_cvs')
+    .upsert(cvData, { onConflict: 'user_id' });
+
+  if (error) {
+    alert('Could not save your CV: ' + error.message);
+    return;
+  }
+
+  alert('Success! Your CV has been saved securely.');
+  });
+
+// SPONSORSCOUT LOAD SAVED CV
+async function loadCandidateCV() {
+  const { data: userData, error: userError } =
+    await window.supabaseClient.auth.getUser();
+
+  if (userError || !userData.user) {
+    return;
+  }
+
+  const { data, error } = await window.supabaseClient
+    .from('candidate_cvs')
+    .select('*')
+    .eq('user_id', userData.user.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error('Could not load CV:', error.message);
+    return;
+  }
+
+  if (!data) {
+    console.log('No saved CV found yet.');
+    return;
+  }
+
+  document.getElementById('cv-full-name').value = data.full_name || '';
+  document.getElementById('cv-email').value = data.email || '';
+  document.getElementById('cv-phone').value = data.phone || '';
+  document.getElementById('cv-country').value = data.country || '';
+  document.getElementById('cv-summary').value = data.professional_summary || '';
+  document.getElementById('cv-employment').value = data.employment_history || '';
+  document.getElementById('cv-education').value = data.education || '';
+  document.getElementById('cv-skills').value = data.skills || '';
+  document.getElementById('cv-languages').value = data.languages || '';
+  document.getElementById('cv-references').value = data.references_text || '';
+  document.getElementById('cv-template').value = data.template || 'modern';
+
+  console.log('Saved CV loaded successfully!');
+}
+
+// SPONSORSCOUT EMPLOYER REGISTRATION
+const employerForm = document.getElementById('employer-form');
+const employerMessage = document.getElementById('employer-message');
+
+employerForm.addEventListener('submit', async function(event) {
+  console.log('EMPLOYER REGISTRATION HANDLER STARTED');
+  event.preventDefault();
+
+  employerMessage.textContent = 'Registering your organisation...';
+
+  const { data: userData, error: userError } =
+    await window.supabaseClient.auth.getUser();
+
+  if (userError || !userData.user) {
+    employerMessage.textContent =
+      'Please create an account or sign in above before registering your organisation.';
+    return;
+  }
+
+  const employerData = {
+    id: userData.user.id,
+    company_name: document.getElementById('employer-company').value.trim(),
+    registration_number: document.getElementById('employer-registration-number').value.trim(),
+    website: document.getElementById('employer-website').value.trim(),
+    country: document.getElementById('employer-country').value.trim(),
+    contact_name: document.getElementById('employer-contact').value.trim(),
+    business_email: document.getElementById('employer-email').value.trim()
+  };
+
+  const { error } = await window.supabaseClient
+    .from('employer_profiles')
+    .insert(employerData);
+
+  if (error) {
+    employerMessage.textContent =
+      'Could not register organisation: ' + error.message;
+    return;
+  }
+
+  employerMessage.textContent =
+    'Success! Your organisation has been registered and is awaiting verification.';
+
+  employerForm.reset();
+  await loadEmployerDashboard();
+});
+// SPONSORSCOUT LOAD EMPLOYER DASHBOARD
+async function loadEmployerDashboard() {
+
+  const { data: userData, error: userError } =
+    await window.supabaseClient.auth.getUser();
+
+  if (userError || !userData.user) {
+    return;
+  }
+
+  const { data, error } = await window.supabaseClient
+    .from('employer_profiles')
+    .select('*')
+    .eq('id', userData.user.id)
+    .maybeSingle();
+
+  const dashboard = document.getElementById('employer-dashboard');
+  const details = document.getElementById('employer-profile-details');
+  const status = document.getElementById('employer-verification-status');
+
+  if (error) {
+    details.textContent = 'Could not load employer profile: ' + error.message;
+    return;
+  }
+
+  if (!data) {
+    document.getElementById('employer-registration').style.display = 'block';
+    dashboard.style.display = 'none';
+    return;
+  }
+
+  dashboard.style.display = 'block';
+  document.getElementById('employer-registration').style.display = 'none';
+  document.getElementById('vacancy-posting-section').style.display =
+    data.verification_status === 'verified' ? 'block' : 'none';
+
+  details.replaceChildren();
+  const profileFields = [
+    ['Company', data.company_name],
+    ['Registration number', data.registration_number || 'Not provided'],
+    ['Website', data.website || 'Not provided'],
+    ['Country', data.country],
+    ['Contact', data.contact_name],
+    ['Business email', data.business_email]
+  ];
+  profileFields.forEach(([label, value]) => {
+    const line = document.createElement('p');
+    const strong = document.createElement('strong');
+    strong.textContent = label + ': ';
+    line.append(strong, document.createTextNode(String(value || 'Not provided')));
+    details.appendChild(line);
+  });
+  document.getElementById('employer-registration').style.display = 'none';
+
+const progressBar = document.getElementById('employer-progress-bar');
+const progressText = document.getElementById('employer-progress-text');
+const progressSteps = document.getElementById('employer-progress-steps');
+
+if (data.verification_status === 'verified') {
+
+  document.getElementById('vacancy-posting-section').style.display = 'block';
+  status.textContent = 'Verified — your organisation can publish vacancies.';
+  progressBar.style.width = '100%';
+  progressText.textContent = '100% Complete — Organisation verified';
+
+  progressSteps.innerHTML = `
+    <p>✓ Organisation registration submitted</p>
+    <p>✓ Organisation verification approved</p>
+    <p>✓ Vacancy publishing access unlocked</p>
+  `;
+
+} else if (data.verification_status === 'rejected') {
+
+  document.getElementById('vacancy-posting-section').style.display = 'none';
+  status.textContent = 'Verification unsuccessful. Please contact SponsorScout support.';
+  progressBar.style.width = '50%';
+  progressBar.style.background = '#dc2626';
+  progressText.textContent = 'Verification unsuccessful';
+
+  progressSteps.innerHTML = `
+    <p>✓ Organisation registration submitted</p>
+    <p>✗ Organisation verification rejected</p>
+    <p>🔒 Vacancy publishing access locked</p>
+  `;
+
+} else {
+
+  document.getElementById('vacancy-posting-section').style.display = 'none';
+  status.textContent = 'Pending verification — you cannot publish vacancies yet.';
+  progressBar.style.width = '50%';
+  progressBar.style.background = '#16a34a';
+  progressText.textContent = '50% Complete — Awaiting verification';
+
+  progressSteps.innerHTML = `
+    <p>✓ Organisation registration submitted</p>
+    <p>◷ Organisation verification pending</p>
+    <p>🔒 Vacancy publishing access locked</p>
+  `;
+
+}
+
+}
+// SPONSORSCOUT LOAD ADMIN DASHBOARD
+async function loadAdminDashboard() {
+
+  const dashboard = document.getElementById('admin-dashboard');
+  const employersList = document.getElementById('pending-employers-list');
+
+  dashboard.style.display = 'none';
+
+  const { data: userData, error: userError } =
+    await window.supabaseClient.auth.getUser();
+
+  if (userError || !userData.user) {
+    return;
+  }
+
+  // CHECK WHETHER THE SIGNED-IN USER IS AN ADMIN
+  const { data: adminData, error: adminError } =
+    await window.supabaseClient
+      .from('sponsorscout_admins')
+      .select('user_id')
+      .eq('user_id', userData.user.id)
+      .maybeSingle();
+
+  if (adminError || !adminData) {
+    return;
+  }
+
+  dashboard.style.display = 'block';
+
+  // LOAD EMPLOYER REGISTRATIONS
+  const { data: employers, error } =
+    await window.supabaseClient
+      .from('employer_profiles')
+      .select('*')
+      .eq('verification_status', 'pending');
+
+  if (error) {
+    employersList.textContent =
+      'Could not load employer registrations: ' + error.message;
+    return;
+  }
+
+  if (!employers || employers.length === 0) {
+    employersList.textContent = 'There are no pending employer registrations.';
+    return;
+  }
+
+  employersList.innerHTML = '';
+
+  employers.forEach(employer => {
+
+    const card = document.createElement('div');
+    card.style.cssText =
+      'background:white;padding:15px;margin:12px 0;border-radius:8px;border:1px solid #ddd;';
+
+     const company = document.createElement('h3');
+company.textContent = 'Company: ' + (employer.company_name || 'Company name missing');
+company.style.color = '#166534';
+company.style.display = 'block';
+
+    const registration = document.createElement('p');
+    registration.textContent = 'Registration number: ' +
+      (employer.registration_number || 'Not provided');
+
+    const website = document.createElement('p');
+    website.textContent = 'Company website: ' +
+      (employer.website || 'Not provided');
+
+    const country = document.createElement('p');
+    country.textContent = 'Country: ' + employer.country;
+
+    const contact = document.createElement('p');
+    contact.textContent = 'Contact: ' + employer.contact_name;
+
+    const email = document.createElement('p');
+    email.textContent = 'Email: ' + employer.business_email;
+
+    const approve = document.createElement('button');
+    approve.textContent = 'Approve Organisation';
+    approve.onclick = () => updateEmployerVerification(employer.id, 'verified');
+
+    const reject = document.createElement('button');
+    reject.textContent = 'Reject Organisation';
+    reject.style.marginLeft = '10px';
+    reject.onclick = () => updateEmployerVerification(employer.id, 'rejected');
+
+    card.append(company, registration, website, country, contact, email, approve, reject);
+    employersList.appendChild(card);
+
+  });
+}
+
+
+// UPDATE EMPLOYER VERIFICATION
+async function updateEmployerVerification(employerId, newStatus) {
+
+  const { error } = await window.supabaseClient
+    .from('employer_profiles')
+    .update({ verification_status: newStatus })
+    .eq('id', employerId);
+
+  if (error) {
+    alert('Could not update verification: ' + error.message);
+    return;
+  }
+
+  alert('Employer verification status updated successfully.');
+
+  await loadAdminDashboard();
+}
+
+
+// SPONSORSCOUT EMPLOYER VACANCY SUBMISSION
+
+const vacancyForm = document.getElementById('vacancy-form');
+const vacancyMessage = document.getElementById('vacancy-message');
+
+vacancyForm.addEventListener('submit', async function(event) {
+
+  event.preventDefault();
+
+  vacancyMessage.textContent = 'Submitting your vacancy...';
+
+  const { data: userData, error: userError } =
+    await window.supabaseClient.auth.getUser();
+
+  if (userError || !userData.user) {
+    vacancyMessage.textContent = 'Please sign in first.';
+    return;
+  }
+
+  const { data: employerProfile, error: employerLookupError } = await window.supabaseClient
+    .from('employer_profiles')
+    .select('verification_status')
+    .eq('id', userData.user.id)
+    .maybeSingle();
+
+  if (employerLookupError || !employerProfile || employerProfile.verification_status !== 'verified') {
+    vacancyMessage.textContent = 'Your organisation must be verified before submitting vacancies.';
+    document.getElementById('vacancy-posting-section').style.display = 'none';
+    return;
+  }
+
+  const vacancyData = {
+    employer_id: userData.user.id,
+    job_title: document.getElementById('vacancy-title').value.trim(),
+    job_description: document.getElementById('vacancy-description').value.trim(),
+    location: document.getElementById('vacancy-location').value.trim(),
+    country: document.getElementById('vacancy-country').value.trim(),
+    salary: document.getElementById('vacancy-salary').value.trim(),
+    sponsorship_status: document.getElementById('vacancy-sponsorship').value
+  };
+
+  const { error } = await window.supabaseClient
+    .from('vacancies')
+    .insert(vacancyData);
+
+  if (error) {
+    vacancyMessage.textContent =
+      'Could not submit vacancy: ' + error.message;
+    return;
+  }
+
+  vacancyMessage.textContent =
+    'Success! Your vacancy has been submitted for administrator review.';
+
+  vacancyForm.reset();
+
+});
+
+</script>
+
+</body></html>
